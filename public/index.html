@@ -254,6 +254,39 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important}
   }
+  /* ── Producten & bestellijst ─────── */
+  .grid-producten{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:36px}
+  .p-groep{font-size:20px;font-weight:500;color:#edf2ee;letter-spacing:-.3px;margin:0 0 6px}
+  .p-groep:not(:first-of-type){margin-top:44px}
+  .p-groep-notitie{font-size:14px;color:#9ca8a0;margin:0 0 22px}
+  .product-card{background:#121a16;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s;display:flex;flex-direction:column}
+  .product-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+  .p-img{aspect-ratio:4/3;background:#0a0e0c;overflow:hidden}
+  .p-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .p-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .p-body h3{font-size:19px;font-weight:500;color:#edf2ee;margin:0;line-height:1.25}
+  .p-body p{font-size:15px;margin:0}
+  .p-nieuw{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:#c6f35f;color:#0a0e0c;font-size:11px;font-weight:700;letter-spacing:.4px;vertical-align:middle}
+  .p-tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+  .p-tags li{font-size:12px;color:#9ca8a0;border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+  .p-foot{display:flex;align-items:center;gap:12px;margin-top:auto;flex-wrap:wrap}
+  .p-prijs{font-size:21px;color:#c6f35f;font-weight:600}
+  .p-qty{display:flex;align-items:center;border:1px solid var(--border);border-radius:999px;background:#0a0e0c}
+  .p-qty button{width:34px;height:34px;background:none;border:none;color:#edf2ee;font-size:17px;cursor:pointer;line-height:1}
+  .p-qty button:hover{color:#c6f35f}
+  .p-qty input{width:46px;text-align:center;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);background:none;color:#edf2ee;font-size:15px;margin:0;padding:8px 0;-moz-appearance:textfield}
+  .p-qty input::-webkit-outer-spin-button,.p-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .p-add{padding:9px 16px;font-size:15px;border:none;cursor:pointer}
+  #bestelbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#121a16;border-top:1px solid var(--border);box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+  #bestelbar[hidden]{display:none}
+  body.met-balk{padding-bottom:98px}
+  .bb-inner{display:flex;align-items:center;gap:18px;padding:14px 0}
+  .bb-samenvatting{flex:1;font-size:15px;color:#edf2ee}
+  .bb-samenvatting b{color:#c6f35f;font-weight:600}
+  .bb-bestel{border:none;cursor:pointer;white-space:nowrap}
+  .bb-wissen{background:none;border:none;color:#9ca8a0;font-size:14px;cursor:pointer;text-decoration:underline}
+  @media(max-width:900px){.grid-producten{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid-producten{grid-template-columns:1fr}.bb-inner{gap:10px;flex-wrap:wrap}.bb-samenvatting{font-size:14px}}
 </style>
 </head>
 <body>
@@ -265,6 +298,7 @@
       <a href="#diensten">Diensten</a>
       <a href="#hoe">Hoe het werkt</a>
       <a href="#galerij">Galerij</a>
+      <a href="#producten">Producten</a>
       <a href="#materialen">Materialen</a>
       <a class="btn btn-primary" href="#contact">Offerte aanvragen</a>
     </div>
@@ -280,7 +314,7 @@
     <p>Unieke 3D-geprinte creaties: eigen ontwerpen zoals <b>sleutelhangers</b> en <b>ClickeeZ kinderspeelgoed</b>, plus sfeervolle standaardmodellen — zoals onze kerstcollectie voor de kerstmarkt.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#contact">Vraag een offerte aan</a>
-      <a class="btn btn-ghost" href="#galerij">Bekijk de galerij</a>
+      <a class="btn btn-ghost" href="#producten">Bekijk de producten</a>
     </div>
   </div>
 </header>
@@ -362,6 +396,227 @@
   </div>
 </section>
 
+<section id="producten">
+  <div class="container">
+    <h2>Producten &mdash; direct bestellen</h2>
+    <p class="section-sub">Kies wat je wilt, zet het in de bestellijst en stuur één WhatsApp. Ik bevestig prijs en ophaalpunt (Raalte of Assen) en print zodra het rond is.</p>
+    <h3 class="p-groep">Fidget &amp; speelgoed</h3>
+    <div class="grid-producten">
+      <div class="product-card" data-id="fidget-kegel" data-naam="Fidget Spiraal Kegel" data-prijs="3.95">
+        <div class="p-img"><img src="assets/fidget-spiraal-kegel.jpg" alt="Fidget Spiraal Kegel — rode kegel met zwarte spiraalgroeven en draaiend effect" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Fidget Spiraal Kegel</h3>
+          <p>Draaiend spiraaleffect in een kegelvorm — rustgevend voor handen en hoofd.</p>
+          <ul class="p-tags"><li>Fidget &amp; ontspanning</li><li>Draaiend spiraal effect</li><li>Duurzaam 3D-geprint</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€3,95</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Fidget Spiraal Kegel">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Fidget Spiraal Kegel">
+              <button type="button" data-stap="1" aria-label="Meer van Fidget Spiraal Kegel">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="fidget-top-klein" data-naam="Fidget Top — klein" data-prijs="4.00">
+        <div class="p-img"><img src="assets/fidget-toys.jpg" alt="Fidget Top klein formaat — stervorm met ribbels en handvat" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Fidget Top — klein</h3>
+          <p>Stervormige draaipop met grip in het midden, klein formaat.</p>
+          <ul class="p-tags"><li>Draait lang rond</li><li>Verkrijgbaar in verschillende kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€4,00</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Fidget Top — klein">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Fidget Top — klein">
+              <button type="button" data-stap="1" aria-label="Meer van Fidget Top — klein">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="fidget-top-middel" data-naam="Fidget Top — middel" data-prijs="5.00">
+        <div class="p-img"><img src="assets/fidget-toys.jpg" alt="Fidget Top middel formaat — stervorm met ribbels en handvat" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Fidget Top — middel</h3>
+          <p>Het klassieke stermodel, middel formaat — lekker in de hand.</p>
+          <ul class="p-tags"><li>Draait lang rond</li><li>Verkrijgbaar in verschillende kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€5,00</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Fidget Top — middel">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Fidget Top — middel">
+              <button type="button" data-stap="1" aria-label="Meer van Fidget Top — middel">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="fidget-top-groot" data-naam="Fidget Top — groot" data-prijs="6.00">
+        <div class="p-img"><img src="assets/fidget-toys.jpg" alt="Fidget Top groot formaat — stervorm met ribbels en handvat" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Fidget Top — groot</h3>
+          <p>Groot model voor wie van groter draait.</p>
+          <ul class="p-tags"><li>Draait lang rond</li><li>Verkrijgbaar in verschillende kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€6,00</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Fidget Top — groot">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Fidget Top — groot">
+              <button type="button" data-stap="1" aria-label="Meer van Fidget Top — groot">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="propeller-launcher" data-naam="Vliegende Propeller Launcher" data-prijs="6.95">
+        <div class="p-img"><img src="assets/propeller-launcher.jpg" alt="Vliegende Propeller Launcher — zwarte launcher met geelgroene propellorringen" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Vliegende Propeller Launcher<span class="p-nieuw">NIEUW</span></h3>
+          <p>Schiet de propellor de lucht in: hij vliegt, draait en zweeft.</p>
+          <ul class="p-tags"><li>Schiet de propellor de lucht in</li><li>Stevig &amp; duurzaam 3D-geprint</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€6,95</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Vliegende Propeller Launcher">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Vliegende Propeller Launcher">
+              <button type="button" data-stap="1" aria-label="Meer van Vliegende Propeller Launcher">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="p-groep">Sleutelhangers met naam</h3>
+    <p class="p-groep-notitie">Voordeel: 2 sleutelhangers voor €12,50 of 3 voor €17,50 — zet ze in je bestellijst en ik pas het totaal aan.</p>
+    <div class="grid-producten">
+      <div class="product-card" data-id="sleutel-klein" data-naam="Sleutelhanger kleine naam" data-prijs="5.00">
+        <div class="p-img"><img src="assets/sleutelhangers-product.jpg" alt="Sleutelhanger met naam in cursief lettertype, klein formaat tot 6 letters" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Sleutelhanger kleine naam</h3>
+          <p>Naam of woord tot 6 letters, uitgeschreven in cursief en in de kleur naar keuze.</p>
+          <ul class="p-tags"><li>Cursief lettertype</li><li>Meerdere kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€5,00</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Sleutelhanger kleine naam">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Sleutelhanger kleine naam">
+              <button type="button" data-stap="1" aria-label="Meer van Sleutelhanger kleine naam">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="sleutel-middel" data-naam="Sleutelhanger gemiddelde naam" data-prijs="6.50">
+        <div class="p-img"><img src="assets/sleutelhangers-product.jpg" alt="Sleutelhanger met naam in cursief lettertype, middel formaat 7 tot 9 letters" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Sleutelhanger gemiddelde naam</h3>
+          <p>Naam of woord van 7 tot 9 letters — de meest gekozen maat.</p>
+          <ul class="p-tags"><li>Cursief lettertype</li><li>Meerdere kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€6,50</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Sleutelhanger gemiddelde naam">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Sleutelhanger gemiddelde naam">
+              <button type="button" data-stap="1" aria-label="Meer van Sleutelhanger gemiddelde naam">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="sleutel-lang" data-naam="Sleutelhanger lange naam" data-prijs="7.50">
+        <div class="p-img"><img src="assets/sleutelhangers-product.jpg" alt="Sleutelhanger met naam in cursief lettertype, lang formaat 10 letters of meer" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Sleutelhanger lange naam</h3>
+          <p>Lange namen van 10 letters of meer — ook leuk als cadeau met twee namen.</p>
+          <ul class="p-tags"><li>Cursief lettertype</li><li>Meerdere kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€7,50</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Sleutelhanger lange naam">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Sleutelhanger lange naam">
+              <button type="button" data-stap="1" aria-label="Meer van Sleutelhanger lange naam">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="p-groep">Kerstdecoratie</h3>
+    <p class="p-groep-notitie">Verkrijgbaar in verschillende kleuren. De prijs loopt op met het formaat; ik bevestig de definitieve prijs vóór ik print.</p>
+    <div class="grid-producten">
+      <div class="product-card" data-id="kerstboompje" data-naam="Kerstboompje met licht" data-prijs="2.95">
+        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Kerstboompje met verlichting van 3D-print" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Kerstboompje met licht</h3>
+          <p>Klein boompje met ingebouwd licht — staat gezellig op elke kast of tafel.</p>
+          <ul class="p-tags"><li>Met licht</li><li>Verschillende kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">vanaf €2,95</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Kerstboompje met licht">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Kerstboompje met licht">
+              <button type="button" data-stap="1" aria-label="Meer van Kerstboompje met licht">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="sfeerverlichting" data-naam="Waxinelichthouder met hert, maan of ster" data-prijs="4.95">
+        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Sfeervolle waxinelichthouder met hertje, maan en ster uit 3D-print" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Waxinelichthouder met hert, maan of ster</h3>
+          <p>Sfeerverlichting voor kaarslicht: hertje, maan en ster in verschillende formaten.</p>
+          <ul class="p-tags"><li>Verschillende formaten</li><li>Meerdere kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">vanaf €4,95</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Waxinelichthouder met hert, maan of ster">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Waxinelichthouder met hert, maan of ster">
+              <button type="button" data-stap="1" aria-label="Meer van Waxinelichthouder met hert, maan of ster">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="rendier" data-naam="Rendierfiguurtje" data-prijs="3.95">
+        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Rendierfiguurtje van 3D-print als kerstdecoratie" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Rendierfiguurtje</h3>
+          <p>Los rendier om neer te zetten bij de kerstboom of op de vensterbank.</p>
+          <ul class="p-tags"><li>Verschillende kleuren</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">vanaf €3,95</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Rendierfiguurtje">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Rendierfiguurtje">
+              <button type="button" data-stap="1" aria-label="Meer van Rendierfiguurtje">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-id="rendier-3set" data-naam="Rendieren — set van 3" data-prijs="15.95">
+        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Set van drie rendierfiguurtjes als kerstdecoratie" loading="lazy"></div>
+        <div class="p-body">
+          <h3>Rendieren — set van 3</h3>
+          <p>Drie rendieren in één set — goedkoper dan los.</p>
+          <ul class="p-tags"><li>Set van 3</li></ul>
+          <div class="p-foot">
+            <span class="p-prijs">€15,95</span>
+            <div class="p-qty">
+              <button type="button" data-stap="-1" aria-label="Minder van Rendieren — set van 3">&minus;</button>
+              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Rendieren — set van 3">
+              <button type="button" data-stap="1" aria-label="Meer van Rendieren — set van 3">+</button>
+            </div>
+            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="contact" style="padding-top:0">
   <div class="container">
     <div class="contact-wrap">
@@ -392,10 +647,62 @@
   </div>
 </footer>
 
+<div id="bestelbar" hidden>
+  <div class="container bb-inner">
+    <span class="bb-samenvatting"></span>
+    <button type="button" class="btn btn-primary bb-bestel">Bestel via WhatsApp</button>
+    <button type="button" class="bb-wissen">Lijst wissen</button>
+  </div>
+</div>
 </body>
 <script>
 const nb=document.getElementById('menuBtn'), nl=document.querySelector('.nav-links');
 nb.addEventListener('click',e=>{e.preventDefault();const open=nl.classList.toggle('open');nb.textContent=open?'✕':'☰';});
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{if(nl.classList.contains('open')){nl.classList.remove('open');nb.textContent='☰';}}));
+
+/* ── Bestellijst → WhatsApp ─────────────────────────── */
+const TELEFONE_LM='31625278510';
+const geld=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
+let mandje={};
+try{mandje=JSON.parse(localStorage.getItem('lm3d-bestelling')||'{}');}catch(e){mandje={};}
+
+function bewaar(){localStorage.setItem('lm3d-bestelling',JSON.stringify(mandje));}
+function products(){
+  const m={};
+  document.querySelectorAll('.product-card').forEach(k=>{m[k.dataset.id]={naam:k.dataset.naam,prijs:parseFloat(k.dataset.prijs)};});
+  return m;
+}
+document.querySelectorAll('.product-card').forEach(kaar=>{
+  const invoer=kaar.querySelector('.p-qty input');
+  kaar.querySelectorAll('.p-qty button').forEach(b=>b.addEventListener('click',()=>{
+    let v=(parseInt(invoer.value)||1)+parseInt(b.dataset.stap);
+    invoer.value=Math.max(1,Math.min(99,v));
+  }));
+  kaar.querySelector('.p-add').addEventListener('click',()=>{
+    const id=kaar.dataset.id, n=parseInt(invoer.value)||1;
+    mandje[id]=(mandje[id]||0)+n; bewaar(); toon();
+    const knop=kaar.querySelector('.p-add'); knop.textContent='Toegevoegd ✓';
+    setTimeout(()=>{knop.textContent='In bestellijst';},1400);
+  });
+});
+function toon(){
+  const p=products(), bar=document.getElementById('bestelbar'), regel=bar.querySelector('.bb-samenvatting');
+  const ids=Object.keys(mandje).filter(i=>mandje[i]>0 && p[i]);
+  document.body.classList.toggle('met-balk', ids.length>0);
+  if(!ids.length){bar.hidden=true; return;}
+  bar.hidden=false;
+  let stuks=0, totaal=0, regels=[];
+  ids.forEach(id=>{stuks+=mandje[id]; totaal+=mandje[id]*p[id].prijs;});
+  regel.innerHTML=`<b>${stuks} stuk${stuks===1?'':'s'}</b> in je bestellijst · totaal <b>${geld.format(totaal)}</b>`;
+  bar.querySelector('.bb-bestel').dataset.bericht=
+    'Hoi Lisa, ik wil graag bestellen:\n'+ids.map(id=>`• ${mandje[id]}x ${p[id].naam} - ${geld.format(mandje[id]*p[id].prijs)}`).join('\n')+
+    `\nTotaal: ${geld.format(totaal)}\nOphalen in: Raalte of Assen (ik hoor welke het makkelijkst is)`;
+}
+document.querySelector('.bb-bestel').addEventListener('click',()=>{
+  const b=document.querySelector('.bb-bestel').dataset.bericht||'';
+  if(b) window.open('https://wa.me/'+TELEFONE_LM+'?text='+encodeURIComponent(b),'_blank');
+});
+document.querySelector('.bb-wissen').addEventListener('click',()=>{mandje={};bewaar();toon();});
+toon();
 </script>
 </html>
