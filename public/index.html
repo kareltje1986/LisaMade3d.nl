@@ -775,8 +775,8 @@ function toon(){
   bar.querySelector('.bb-bestel').dataset.bericht=
     'Hoi Lisa, ik wil graag bestellen:\n'+ids.map(id=>`• ${mandje[id]}x ${p[id].naam} - ${geld.format(mandje[id]*p[id].prijs)}`).join('\n')+
     `\nTotaal: ${geld.format(totaal)}\nOphalen in: Raalte of Assen (ik hoor welke het makkelijkst is)`;
-  // hoogte van de balk doorgeven zodat content er nooit onder verdwijnt
-  requestAnimationFrame(()=>{ document.documentElement.style.setProperty('--balk-hoogte', bar.getBoundingClientRect().height+'px'); });
+  // hoogte van de balk direct doorgeven zodat content er nooit onder verdwijnt
+  document.documentElement.style.setProperty('--balk-hoogte', bar.getBoundingClientRect().height+'px');
 }
 document.querySelector('.bb-bestel').addEventListener('click',()=>{
   const b=document.querySelector('.bb-bestel').dataset.bericht||'';
@@ -784,6 +784,9 @@ document.querySelector('.bb-bestel').addEventListener('click',()=>{
 });
 document.querySelector('.bb-wissen').addEventListener('click',()=>{mandje={};bewaar();toon();});
 window.addEventListener('resize', toon);
+new ResizeObserver(()=>{ const b=document.getElementById('bestelbar');
+  if(b && !b.hidden){ document.documentElement.style.setProperty('--balk-hoogte', b.getBoundingClientRect().height+'px'); }
+}).observe(document.getElementById('bestelbar'));
 toon();
 </script>
 </html>
