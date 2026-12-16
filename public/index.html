@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LisaMade 3D — Unieke 3D-print ontwerpen &amp; maatwerk</title>
+<meta name="description" content="LisaMade 3D: eigen sleutelhangers en ClickeeZ kinderspeelgoed, kerstcollectie en sfeervolle standaardmodellen. Op bestelling leverbaar.">
+<link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#533afd;
+    --purple-hover:#4434d4;
+    --navy:#061b31;
+    --body:#64748d;
+    --label:#273951;
+    --border:#e5edf5;
+    --dark:#1c1e54;
+    --ruby:#ea2261;
+    --magenta:#f96bee;
+    --pink-soft:#ffd7ef;
+    --shadow-sm:rgba(23,23,23,.08) 0px 15px 35px 0px;
+    --shadow-lg:rgba(50,50,93,.25) 0px 30px 45px -30px, rgba(0,0,0,.1) 0px 18px 36px -18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-feature-settings:"ss01";
+    color:var(--body);
+    background:#fff;
+    font-weight:300;
+    line-height:1.5;
+  }
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ── Nav ─────────────────────────── */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:'Pacifico',cursive;font-size:22px;color:var(--navy);text-decoration:none}
+  .brand b{color:var(--purple)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:14px;font-weight:400;color:var(--navy);text-decoration:none}
+  .nav-links a:hover{color:var(--purple)}
+  .btn{
+    display:inline-block;padding:10px 20px;border-radius:6px;
+    font-size:16px;font-weight:400;text-decoration:none;transition:.15s;
+  }
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:var(--purple-hover)}
+  .btn-ghost{border:1px solid #b9b9f9;color:var(--purple)}
+  .btn-ghost:hover{background:rgba(83,58,253,.06)}
+  a.m-toggle{display:none}
+
+  /* ── Hero ────────────────────────── */
+  header.hero{position:relative;overflow:hidden;padding:96px 0 72px;text-align:center}
+  .hero-bg{
+    position:absolute;inset:-40% -20% auto;height:130%;z-index:0;opacity:.55;
+    background:
+      radial-gradient(60% 60% at 20% 20%, var(--pink-soft) 0%, transparent 60%),
+      radial-gradient(55% 55% at 80% 10%, rgba(83,58,253,.18) 0%, transparent 60%),
+      linear-gradient(120deg,#ffe9f7 0%,#efeaff 100%);
+    filter:blur(4px);
+  }
+  .hero-inner{position:relative;z-index:1}
+  .hero img.logo{width:180px;margin-bottom:28px;border-radius:16px;box-shadow:var(--shadow-lg)}
+  h1{
+    font-size:clamp(34px,5.5vw,56px);font-weight:300;color:var(--navy);
+    letter-spacing:-1.4px;line-height:1.1;margin-bottom:20px;
+  }
+  h1 em{
+    font-style:normal;font-family:'Pacifico',cursive;font-weight:400;letter-spacing:0;
+    background:linear-gradient(90deg,var(--ruby),var(--purple));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{font-size:18px;font-weight:300;max-width:560px;margin:0 auto 32px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ── Secties ─────────────────────── */
+  section{padding:80px 0}
+  h2{
+    font-size:clamp(26px,3.5vw,34px);font-weight:300;color:var(--navy);
+    letter-spacing:-.7px;text-align:center;margin-bottom:12px;
+  }
+  .section-sub{text-align:center;font-size:17px;max-width:620px;margin:0 auto 52px}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:8px;padding:28px;
+    box-shadow:var(--shadow-sm);transition:.2s;
+  }
+  .card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+  .card .icon{
+    width:46px;height:46px;border-radius:8px;margin-bottom:18px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(135deg,var(--ruby),var(--magenta));color:#fff;
+  }
+  .card h3{font-size:20px;font-weight:400;color:var(--navy);letter-spacing:-.2px;margin-bottom:8px}
+  .card p{font-size:15px}
+
+  /* Hoe het werkt */
+  .dark-section{background:var(--dark);color:#fff}
+  .dark-section h2{color:#fff}
+  .dark-section .section-sub{color:rgba(255,255,255,.68)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:24px}
+  .step .num{
+    font-size:13px;font-weight:600;color:#fff;letter-spacing:.5px;
+    width:30px;height:30px;border-radius:50%;margin-bottom:16px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--purple),var(--magenta));
+  }
+  .step h3{font-size:17px;font-weight:400;color:#fff;margin-bottom:6px}
+  .step p{font-size:14px;color:rgba(255,255,255,.68)}
+
+  /* Galerij */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g-item{
+    aspect-ratio:4/3;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-size:52px;box-shadow:var(--shadow-sm);border:1px solid var(--border);
+  }
+  .g-cap{text-align:center;font-size:14px;margin-top:10px;color:var(--label)}
+  .g-item a{display:block;width:100%;height:100%}
+
+  /* Materialen */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .chip{
+    padding:8px 16px;border-radius:999px;font-size:14px;color:var(--label);
+    background:#fff;border:1px solid var(--border);box-shadow:rgba(23,23,23,.06) 0px 3px 6px;
+  }
+
+  /* Contact */
+  .contact-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    box-shadow:var(--shadow-lg);overflow:hidden;
+  }
+  .contact-info{padding:44px;background:linear-gradient(150deg,var(--purple),#7b3fe4)}
+  .contact-info h2{text-align:left;color:#fff;margin-bottom:14px}
+  .contact-info p{color:rgba(255,255,255,.85);font-size:16px;margin-bottom:20px}
+  .contact-info a.line{display:block;color:#fff;text-decoration:none;font-size:16px;margin-bottom:10px}
+  .contact-info a.line:hover{text-decoration:underline}
+  form{padding:44px}
+  label{display:block;font-size:14px;font-weight:400;color:var(--label);margin-bottom:6px}
+  input,textarea{
+    width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:6px;
+    font-family:inherit;font-size:16px;color:var(--navy);margin-bottom:18px;background:#fff;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(83,58,253,.15)}
+  textarea{resize:vertical;min-height:110px}
+
+  footer{background:var(--navy);color:rgba(255,255,255,.6);padding:36px 0;font-size:14px}
+  .foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer a{color:#b9b9f9;text-decoration:none}
+
+  @media(max-width:900px){
+    .grid-3,.gallery{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .contact-wrap{grid-template-columns:1fr}
+  }
+  @media(max-width:768px){
+    .grid-2{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    section{padding:56px 0}
+    a.m-toggle{display:inline-block}
+    .nav-links a:not(.btn):not(.m-toggle){display:none}
+    .nav-links.open{position:absolute;top:64px;left:0;right:0;z-index:60;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);flex-direction:column;align-items:flex-start;padding:12px 24px 18px;height:auto}
+    .nav-links.open a:not(.btn):not(.m-toggle){display:block;padding:10px 0;font-size:16px}
+    .grid-3,.gallery,.steps{grid-template-columns:1fr}
+    form,.contact-info{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><img src="assets/logo.jpg" alt="LisaMade 3D" style="height:42px;border-radius:8px;vertical-align:middle"></a>
+    <div class="nav-links">
+      <a href="#diensten">Diensten</a>
+      <a href="#hoe">Hoe het werkt</a>
+      <a href="#galerij">Galerij</a>
+      <a href="#materialen">Materialen</a>
+      <a class="btn btn-primary" href="#contact">Offerte aanvragen</a>
+    </div>
+    <a class="m-toggle" href="#" id="menuBtn" aria-label="Menu" style="font-size:22px;line-height:1;padding:8px">☰</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <img class="logo" src="assets/logo.jpg" alt="LisaMade 3D logo">
+    <h1>Van idee tot object,<br>met de hand <em>gemaakt</em>.</h1>
+    <p>Unieke 3D-geprinte creaties: eigen ontwerpen zoals <b>sleutelhangers</b> en <b>ClickeeZ kinderspeelgoed</b>, plus sfeervolle standaardmodellen — zoals onze kerstcollectie voor de kerstmarkt.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Vraag een offerte aan</a>
+      <a class="btn btn-ghost" href="#galerij">Bekijk de galerij</a>
+    </div>
+  </div>
+</header>
+
+<section id="diensten">
+  <div class="container">
+    <h2>Wat ik maak</h2>
+    <p class="section-sub">Alles begint bij jouw idee. Samen maken we er iets moois van — ontworpen, geprint en afgewerkt in eigen beheer.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">🔑</div>
+        <h3>Sleutelhangers met naam</h3>
+        <p>Uniek en op maat gemaakt. Klein (tot 6 letters) <b>€5,00</b> · Middel (7–9 letters) <b>€6,50</b> · Lang (10+ letters) <b>€7,50</b>. Voordeel: 2 stuks voor €12,50 of 3 voor €17,50.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧒</div>
+        <h3>ClickeeZ — kinderspeelgoed</h3>
+        <p><i>Klik • Combineer • Creëer.</i> De eigen lijn van LisaMade 3D: eindeloos mix &amp; match met leuke bedeltjes — maak jouw eigen stijl!</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎄</div>
+        <h3>Kerstcollectie</h3>
+        <p>Sfeervolle decoratie: boommetjes met licht, waxinelichthouders met hertje, maan en ster, en rendierfiguurtjes — gedrukt voor de kerstmarkt.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✨</div>
+        <h3>Standaardmodellen</h3>
+        <p>Alles wat verder geen eigen ontwerp is, print ik uit zorgvuldig gekozen standaardmodellen van internet. Mooie hebbedingen, eerlijk gemaakt.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:28px">
+      <span class="chip">Sfeervolle decoratie</span>
+      <span class="chip">Unieke designs</span>
+      <span class="chip">Op bestelling leverbaar</span>
+    </div>
+  </div>
+
+</section>
+
+<section id="hoe" class="dark-section">
+  <div class="container">
+    <h2>Hoe het werkt</h2>
+    <p class="section-sub">In vier stappen van jouw idee naar een fysiek object in je handen.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Jouw idee</h3><p>Stuur me een foto, schets of gewoon een beschrijving via WhatsApp of e-mail.</p></div>
+      <div class="step"><div class="num">2</div><h3>Ontwerp &amp; akkoord</h3><p>Ik maak het 3D-model en stuurt je een digitaal voorbeeld. Eerst zien, dan printen.</p></div>
+      <div class="step"><div class="num">3</div><h3>Printen &amp; afwerken</h3><p>Het object wordt geprint in de juiste kleur en het juiste materiaal, en met de hand nagekeken.</p></div>
+      <div class="step"><div class="num">4</div><h3>Ophalen of bezorgen</h3><p>Nette verpakking, klaar om te geven. Ophalen mogelijk, bezorgen in de regio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerij">
+  <div class="container">
+    <h2>Gemaakt door LisaMade</h2>
+    <p class="section-sub">Een greep uit wat er al van de printbed af kwam — deze kerstcollectie maakte ik voor de kerstmarkt.</p>
+    <div class="gallery">
+      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/kerstmarkt.jpg" alt="Kerstcollectie van LisaMade 3D, gedrukt voor de kerstmarkt" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Kerstcollectie — gedrukt voor de kerstmarkt</div></div>
+      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/clickeeze.jpg" alt="ClickeeZ — Klik, Combineer, Creëer" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">ClickeeZ — Klik • Combineer • Creëer</div></div>
+      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/sleutelhangers.jpg" alt="Sleutelhangers met naam, vanaf 5 euro" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Sleutelhangers met naam — vanaf €5</div></div>
+      <div><div class="g-item" style="flex-direction:column;background:linear-gradient(135deg,#efeaff,#ffd7ef);font-size:16px;color:#2e2b8c;padding:24px;text-align:center">🛒<br><span style="font-size:19px;font-weight:400;margin-top:8px;display:block">Te zien op de kerstmarkt<br>en op bestelling</span></div><div class="g-cap">Vraag naar beschikbaarheid via WhatsApp</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="materialen" style="padding-top:24px">
+  <div class="container">
+    <h2>Materiaal &amp; kleuren</h2>
+    <p class="section-sub">Ik print met hoogwaardige filamenten in uiteenlopende kleuren — ook meerkleurig en zijdeglans.</p>
+    <div class="chips">
+      <span class="chip">PLA — mat &amp; glans</span>
+      <span class="chip">PETG — duurzaam</span>
+      <span class="chip">TPU — flexibel</span>
+      <span class="chip">Zijdeglans &amp; metallic</span>
+      <span class="chip">Meerkleurige prints</span>
+      <span class="chip">Kleuren op aanvraag</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h2>Laten we iets moois maken</h2>
+        <p>Stuur je idee en ik denk mee over mogelijkheid, prijs en levertijd. Meestal antwoord ik binnen één dag.</p>
+        <a class="line" href="https://wa.me/31600000000?text=Hoi%20Lisa%2C%20ik%20wil%20graag%20een%20offerte%20voor..." >💬 WhatsApp</a>
+        <a class="line" href="mailto:info@lisamade3d.nl">✉️ info@lisamade3d.nl</a>
+        <span class="line">📍 Raalte (ophalen) · bezorgen in de regio</span>
+      </div>
+      <form action="mailto:info@lisamade3d.nl" method="post" enctype="text/plain">
+        <label for="naam">Naam</label>
+        <input id="naam" name="naam" placeholder="Je naam" required>
+        <label for="email">E-mail of telefoon</label>
+        <input id="email" name="email" placeholder="Waar kan ik je bereiken?" required>
+        <label for="bericht">Jouw idee</label>
+        <textarea id="bericht" name="bericht" placeholder="Beschrijf wat je in gedachten hebt: formaat, kleur, occasion..." required></textarea>
+        <button class="btn btn-primary" type="submit" style="border:none;cursor:pointer;width:100%">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-inner">
+    <span>© 2026 LisaMade 3D — met de hand ontworpen, met de print gemaakt.</span>
+    <span><a href="#top">Terug omhoog ↑</a></span>
+  </div>
+</footer>
+
+</body>
+<script>
+const nb=document.getElementById('menuBtn'), nl=document.querySelector('.nav-links');
+nb.addEventListener('click',e=>{e.preventDefault();const open=nl.classList.toggle('open');nb.textContent=open?'✕':'☰';});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{if(nl.classList.contains('open')){nl.classList.remove('open');nb.textContent='☰';}}));
+</script>
+</html>
