@@ -280,14 +280,14 @@
   .p-add{padding:9px 16px;font-size:15px;border:none;cursor:pointer}
   #bestelbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#121a16;border-top:1px solid var(--border);box-shadow:0 -12px 30px rgba(0,0,0,.45)}
   #bestelbar[hidden]{display:none}
-  body.met-balk{padding-bottom:98px}
+  body.met-balk{padding-bottom:calc(var(--balk-hoogte,72px) + 26px)}
   .bb-inner{display:flex;align-items:center;gap:18px;padding:14px 0}
   .bb-samenvatting{flex:1;font-size:15px;color:#edf2ee}
   .bb-samenvatting b{color:#c6f35f;font-weight:600}
   .bb-bestel{border:none;cursor:pointer;white-space:nowrap}
   .bb-wissen{background:none;border:none;color:#9ca8a0;font-size:14px;cursor:pointer;text-decoration:underline}
   @media(max-width:900px){.grid-producten{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.grid-producten{grid-template-columns:1fr}.bb-inner{gap:10px;flex-wrap:wrap}.bb-samenvatting{font-size:14px}}
+  @media(max-width:600px){.grid-producten{grid-template-columns:1fr}.bb-inner{flex-direction:column;align-items:stretch;gap:8px;padding:12px 0}.bb-samenvatting{font-size:14px;line-height:1.35;width:100%;text-align:center}.bb-bestel{width:100%;text-align:center;padding:12px 16px;font-size:16px}.bb-wissen{align-self:center;background:none;border:none;color:#9ca8a0;font-size:13px;cursor:pointer;text-decoration:underline}}
 </style>
 </head>
 <body>
@@ -775,12 +775,15 @@ function toon(){
   bar.querySelector('.bb-bestel').dataset.bericht=
     'Hoi Lisa, ik wil graag bestellen:\n'+ids.map(id=>`• ${mandje[id]}x ${p[id].naam} - ${geld.format(mandje[id]*p[id].prijs)}`).join('\n')+
     `\nTotaal: ${geld.format(totaal)}\nOphalen in: Raalte of Assen (ik hoor welke het makkelijkst is)`;
+  // hoogte van de balk doorgeven zodat content er nooit onder verdwijnt
+  requestAnimationFrame(()=>{ document.documentElement.style.setProperty('--balk-hoogte', bar.getBoundingClientRect().height+'px'); });
 }
 document.querySelector('.bb-bestel').addEventListener('click',()=>{
   const b=document.querySelector('.bb-bestel').dataset.bericht||'';
   if(b) window.open('https://wa.me/'+TELEFONE_LM+'?text='+encodeURIComponent(b),'_blank');
 });
 document.querySelector('.bb-wissen').addEventListener('click',()=>{mandje={};bewaar();toon();});
+window.addEventListener('resize', toon);
 toon();
 </script>
 </html>
