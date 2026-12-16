@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LisaMade 3D — Unieke 3D-print ontwerpen &amp; maatwerk</title>
-<meta name="description" content="LisaMade 3D: eigen sleutelhangers en Klickeez kinderspeelgoed, kerstcollectie en sfeervolle standaardmodellen. Op bestelling leverbaar.">
+<meta name="description" content="LisaMade 3D: eigen sleutelhangers en Klickeez kinderspeelgoed plus sfeervolle standaardmodellen — het hele jaar door te bestellen. Op bestelling leverbaar.">
 <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,6 +129,8 @@
   }
   .g-cap{text-align:center;font-size:14px;margin-top:10px;color:var(--label)}
   .g-item a{display:block;width:100%;height:100%}
+.g-promo{flex-direction:column;gap:14px;background:linear-gradient(135deg,#efeaff,#ffd7ef);color:#2e2b8c;padding:20px;text-align:center;font-size:46px}
+.g-promo .gp-tekst{font-size:clamp(15px,2.2vw,20px);font-weight:400;line-height:1.35}
 
   /* Materialen */
   .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -312,7 +314,7 @@
   <div class="container hero-inner">
     <img class="logo" src="assets/logo.jpg" alt="LisaMade 3D logo">
     <h1>Van idee tot object,<br>met de hand <em>gemaakt</em>.</h1>
-    <p>Unieke 3D-geprinte creaties: eigen ontwerpen zoals <b>sleutelhangers</b> en <b>Klickeez kinderspeelgoed</b>, plus sfeervolle standaardmodellen — zoals onze kerstcollectie voor de kerstmarkt.</p>
+    <p>Unieke 3D-geprinte creaties: eigen ontwerpen zoals <b>sleutelhangers</b> en <b>Klickeez kinderspeelgoed</b>, plus sfeervolle standaardmodellen die je het hele jaar kunt gebruiken.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#contact">Vraag een offerte aan</a>
       <a class="btn btn-ghost" href="#producten">Bekijk de producten</a>
@@ -334,11 +336,6 @@
         <div class="icon">🧒</div>
         <h3>Klickeez — kinderspeelgoed</h3>
         <p><i>Klik • Combineer • Creëer.</i> De eigen lijn van LisaMade 3D: eindeloos mix &amp; match met leuke bedeltjes — maak jouw eigen stijl!</p>
-      </div>
-      <div class="card">
-        <div class="icon">🎄</div>
-        <h3>Kerstcollectie</h3>
-        <p>Sfeervolle decoratie: boommetjes met licht, waxinelichthouders met hertje, maan en ster, en rendierfiguurtjes — gedrukt voor de kerstmarkt.</p>
       </div>
       <div class="card">
         <div class="icon">✨</div>
@@ -372,12 +369,14 @@
 <section id="galerij">
   <div class="container">
     <h2>Gemaakt door LisaMade</h2>
-    <p class="section-sub">Een greep uit wat er al van de printbed af kwam — deze kerstcollectie maakte ik voor de kerstmarkt.</p>
+    <p class="section-sub">Een greep uit wat er al van de printbed af kwam.</p>
     <div class="gallery">
-      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/kerstmarkt.jpg" alt="Kerstcollectie van LisaMade 3D, gedrukt voor de kerstmarkt" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Kerstcollectie — gedrukt voor de kerstmarkt</div></div>
       <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/clickeeze.jpg" alt="Klickeez — Klik, Combineer, Creëer" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Klickeez — Klik • Combineer • Creëer</div></div>
       <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/sleutelhangers.jpg" alt="Sleutelhangers met naam, vanaf 5 euro" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Sleutelhangers met naam — vanaf €5</div></div>
-      <div><div class="g-item" style="flex-direction:column;background:linear-gradient(135deg,#efeaff,#ffd7ef);font-size:16px;color:#2e2b8c;padding:24px;text-align:center">🛒<br><span style="font-size:19px;font-weight:400;margin-top:8px;display:block">Te zien op de kerstmarkt<br>en op bestelling</span></div><div class="g-cap">Vraag naar beschikbaarheid via WhatsApp</div></div>
+      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/bureau-organizer.jpg" alt="Bureau-organizer met pennenhouder, telefoonstandaard en opbergbakjes" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Bureau-organizer — alles op één plek</div></div>
+      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/fidget-toys.jpg" alt="Fidget tops van LisaMade 3D in verschillende maten" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Fidget tops — drie maten</div></div>
+      <div><div class="g-item" style="padding:0;overflow:hidden"><img src="assets/propeller-launcher.jpg" alt="Vliegende propeller launcher van 3D-print" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div class="g-cap">Propeller launcher — nieuw</div></div>
+      <div><div class="g-item g-promo"><span>🛒</span><span class="gp-tekst">Het hele jaar door op bestelling</span></div><div class="g-cap">Vraag naar beschikbaarheid via WhatsApp</div></div>
     </div>
   </div>
 </section>
@@ -615,78 +614,6 @@
               <button type="button" data-stap="-1" aria-label="Minder van Bureau-organizer">&minus;</button>
               <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Bureau-organizer">
               <button type="button" data-stap="1" aria-label="Meer van Bureau-organizer">+</button>
-            </div>
-            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <h3 class="p-groep">Kerstdecoratie</h3>
-    <p class="p-groep-notitie">Verkrijgbaar in verschillende kleuren. De prijs loopt op met het formaat; ik bevestig de definitieve prijs vóór ik print.</p>
-    <div class="grid-producten">
-      <div class="product-card" data-id="kerstboompje" data-naam="Kerstboompje met licht" data-prijs="2.95">
-        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Kerstboompje met verlichting van 3D-print" loading="lazy"></div>
-        <div class="p-body">
-          <h3>Kerstboompje met licht</h3>
-          <p>Klein boompje met ingebouwd licht — staat gezellig op elke kast of tafel.</p>
-          <ul class="p-tags"><li>Met licht</li><li>Verschillende kleuren</li></ul>
-          <div class="p-foot">
-            <span class="p-prijs">vanaf €2,95</span>
-            <div class="p-qty">
-              <button type="button" data-stap="-1" aria-label="Minder van Kerstboompje met licht">&minus;</button>
-              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Kerstboompje met licht">
-              <button type="button" data-stap="1" aria-label="Meer van Kerstboompje met licht">+</button>
-            </div>
-            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-card" data-id="sfeerverlichting" data-naam="Waxinelichthouder met hert, maan of ster" data-prijs="4.95">
-        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Sfeervolle waxinelichthouder met hertje, maan en ster uit 3D-print" loading="lazy"></div>
-        <div class="p-body">
-          <h3>Waxinelichthouder met hert, maan of ster</h3>
-          <p>Sfeerverlichting voor kaarslicht: hertje, maan en ster in verschillende formaten.</p>
-          <ul class="p-tags"><li>Verschillende formaten</li><li>Meerdere kleuren</li></ul>
-          <div class="p-foot">
-            <span class="p-prijs">vanaf €4,95</span>
-            <div class="p-qty">
-              <button type="button" data-stap="-1" aria-label="Minder van Waxinelichthouder met hert, maan of ster">&minus;</button>
-              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Waxinelichthouder met hert, maan of ster">
-              <button type="button" data-stap="1" aria-label="Meer van Waxinelichthouder met hert, maan of ster">+</button>
-            </div>
-            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-card" data-id="rendier" data-naam="Rendierfiguurtje" data-prijs="3.95">
-        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Rendierfiguurtje van 3D-print als kerstdecoratie" loading="lazy"></div>
-        <div class="p-body">
-          <h3>Rendierfiguurtje</h3>
-          <p>Los rendier om neer te zetten bij de kerstboom of op de vensterbank.</p>
-          <ul class="p-tags"><li>Verschillende kleuren</li></ul>
-          <div class="p-foot">
-            <span class="p-prijs">vanaf €3,95</span>
-            <div class="p-qty">
-              <button type="button" data-stap="-1" aria-label="Minder van Rendierfiguurtje">&minus;</button>
-              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Rendierfiguurtje">
-              <button type="button" data-stap="1" aria-label="Meer van Rendierfiguurtje">+</button>
-            </div>
-            <button type="button" class="btn btn-primary p-add">In bestellijst</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-card" data-id="rendier-3set" data-naam="Rendieren — set van 3" data-prijs="15.95">
-        <div class="p-img"><img src="assets/kerstdecoratie-product.jpg" alt="Set van drie rendierfiguurtjes als kerstdecoratie" loading="lazy"></div>
-        <div class="p-body">
-          <h3>Rendieren — set van 3</h3>
-          <p>Drie rendieren in één set — goedkoper dan los.</p>
-          <ul class="p-tags"><li>Set van 3</li></ul>
-          <div class="p-foot">
-            <span class="p-prijs">€15,95</span>
-            <div class="p-qty">
-              <button type="button" data-stap="-1" aria-label="Minder van Rendieren — set van 3">&minus;</button>
-              <input type="number" value="1" min="1" max="99" step="1" aria-label="Aantal Rendieren — set van 3">
-              <button type="button" data-stap="1" aria-label="Meer van Rendieren — set van 3">+</button>
             </div>
             <button type="button" class="btn btn-primary p-add">In bestellijst</button>
           </div>
