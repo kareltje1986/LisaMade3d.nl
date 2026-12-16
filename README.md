@@ -1,6 +1,6 @@
 # LisaMade 3D — website
 
-Volledge site van [LisaMade 3D](https://lisamade3d.nl) (Raalte): eigen 3D-print-ontwerpen,
+Volledge site van [LisaMade 3D](https://lisamade3d.nl) : eigen 3D-print-ontwerpen,
 sleutelhangers met naam, ClickeeZ kinderspeelgoed en de kerstcollectie.
 
 ## Structuur
