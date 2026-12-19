@@ -6,6 +6,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+// www → kaal domein: één adres voor Google (voorkomt dubbele content).
+app.use((req, res, next) => {
+  const host = (req.headers.host || '').split(':')[0];
+  if (/^www\./i.test(host)) {
+    return res.redirect(301, 'https://lisamade3d.nl' + req.originalUrl);
+  }
+  next();
+});
+
 // Caching: assets lang, HTML kort (zodat content-updates direct zichtbaar zijn).
 app.use(
   express.static(PUBLIC_DIR, {
