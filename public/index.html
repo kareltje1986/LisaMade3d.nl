@@ -119,7 +119,7 @@
   .btn-primary:hover{background:var(--purple-hover)}
   .btn-ghost{border:1px solid #b9b9f9;color:var(--purple)}
   .btn-ghost:hover{background:rgba(83,58,253,.06)}
-  a.m-toggle{display:none}
+  .m-toggle{display:none}
 
   /* ── Hero ────────────────────────── */
   header.hero{position:relative;overflow:hidden;padding:96px 0 72px;text-align:center}
@@ -235,7 +235,7 @@
   }
   @media(max-width:600px){
     section{padding:56px 0}
-    a.m-toggle{display:inline-block}
+    .m-toggle{display:inline-block}
     .nav-links a:not(.btn):not(.m-toggle){display:none}
     .nav-links.open{position:absolute;top:64px;left:0;right:0;z-index:60;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);flex-direction:column;align-items:flex-start;padding:12px 24px 18px;height:auto}
     .nav-links.open a:not(.btn):not(.m-toggle){display:block;padding:10px 0;font-size:16px}
@@ -365,6 +365,7 @@
       <a href="#galerij">Galerij</a>
       <a href="#producten">Producten</a>
       <a href="#materialen">Materialen</a>
+      <a href="/bestellen">Bestellen</a>
       <a class="btn btn-primary" href="#contact">Offerte aanvragen</a>
     </div>
     <button type="button" class="m-toggle" id="menuBtn" aria-label="Menu openen" style="background:none;border:none;cursor:pointer;font-size:22px;line-height:1;padding:8px">☰</button>
@@ -378,8 +379,9 @@
     <h1>Van idee tot object,<br>met de hand <em>gemaakt</em>.</h1>
     <p>Unieke 3D-geprinte creaties: eigen ontwerpen zoals <b>sleutelhangers</b> en <b>Klickeez kinderspeelgoed</b>, plus sfeervolle standaardmodellen die je het hele jaar kunt gebruiken.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#contact">Vraag een offerte aan</a>
-      <a class="btn btn-ghost" href="#producten">Bekijk de producten</a>
+      <a class="btn btn-primary" href="/bestellen">Nu bestellen</a>
+            <a class="btn btn-ghost" href="#contact">Vraag een offerte aan</a>
+            <a class="btn btn-ghost" href="#producten">Bekijk de producten</a>
     </div>
   </div>
 </header>
@@ -462,7 +464,8 @@
   <div class="container">
     <h2>Producten &mdash; direct bestellen</h2>
     <p class="section-sub">Kies wat je wilt, zet het in de bestellijst en stuur één WhatsApp. Ik bevestig prijs en ophaalpunt (Raalte of Assen) en print zodra het rond is.</p>
-    <p class="p-betaalmeld">Betalen doe je bij het ophalen — pinnen kan, contant mag ook. De prijs die ik bevestig vóór ik print, is de prijs die je betaalt.</p>
+    <p class="p-betaalmeld">Betalen doe je bij het ophalen — pinnen kan, contant mag ook. De prijs die ik bevestig vóór ik print, is de prijs die je betaalt.
+      <br><a href="/bestellen" style="color:var(--purple);text-decoration:underline">Liever alles netjes op een rij? Gebruik het bestelformulier →</a></p>
     <h3 class="p-groep">Fidget &amp; speelgoed</h3>
     <div class="grid-producten">
       <div class="product-card" data-id="fidget-kegel" data-naam="Fidget Spiraal Kegel" data-prijs="3.95">
